@@ -1,19 +1,20 @@
 $ErrorActionPreference = 'Stop'
 $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url        = 'https://windsurf-stable.codeiumdata.com/win32-x64-user/stable/fd34b432f577cc995a45a16b9f07301b287dc589-85bd78dac1e79767c875ecd73340fe2a/DevinUserSetup-x64-3.17.16.exe'
+$url        = 'https://windsurf-stable.codeiumdata.com/win32-x64-user/stable/5f23852263c16f43cf6a33a07ba31936c70fcf78-ef51555fe33c4fc8a88f2d405bc4aa28/DevinUserSetup-x64-3.17.20.exe'
 $packageArgs = @{
   packageName   = $env:ChocolateyPackageName
   unzipLocation = $toolsDir
   fileType      = 'exe'
   url           = $url
   softwareName  = 'Windsurf*'
-  checksum      = '501C9FED06948B558B8C74E3B35871063D3675F6153F47A7914D1E79FABC5F9C'
+  checksum      = 'DFC07B790DA53D78C9C858E852E419FFDE10BAE2F99578E879E02423D331A25F'
   checksumType  = 'sha256'
   silentArgs    = "/VERYSILENT"
   validExitCodes= @(0, 3010, 1641)
 }
 
 Install-ChocolateyPackage @packageArgs # https://docs.chocolatey.org/en-us/create/functions/install-chocolateypackage
+
 
 
 
